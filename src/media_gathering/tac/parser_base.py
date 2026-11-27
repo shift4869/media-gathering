@@ -97,8 +97,9 @@ class ParserBase(metaclass=ABCMeta):
             case {
                 "core": {"user_results": {"result": {"legacy": author}}},
                 "legacy": tweet,
-                "source": via_html,
+                # "source": via_html,
             }:
+                via_html = "<span>Unknown:Twitter Web App</span>"
                 via = re.findall(r"^<.+?>([^<]*?)<.+?>$", via_html)[0]
                 if "screen_name" not in author.keys():
                     author = data["core"]["user_results"]["result"]["core"]
